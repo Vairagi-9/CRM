@@ -1,0 +1,517 @@
+/* ========== Our theme overrides for ag-Grid (light & dark) ========== */
+/* Primary: orange; ensure grid container and content are visible */
+/* Geist font for professional typography */
+
+/* Grid wrapper and root must fill height for rows to render */
+.ag-theme-alpine,
+.ag-theme-alpine-dark {
+  height: 100%;
+  min-height: unset !important;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-geist-sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif);
+}
+
+.ag-theme-alpine .ag-root-wrapper,
+.ag-theme-alpine-dark .ag-root-wrapper {
+  flex: 1;
+  min-height: 0;
+}
+
+.ag-theme-alpine .ag-root-wrapper-body,
+.ag-theme-alpine-dark .ag-root-wrapper-body {
+  flex: 1;
+  min-height: 0;
+}
+
+.ag-theme-alpine .ag-root,
+.ag-theme-alpine-dark .ag-root {
+  height: 100%;
+  min-height: 0;
+}
+
+.ag-theme-alpine .ag-body-viewport,
+.ag-theme-alpine-dark .ag-body-viewport {
+  min-height: 100px;
+}
+
+/* Fix container height for loading/empty states - don't expand unnecessarily */
+.ag-theme-alpine.ag-empty,
+.ag-theme-alpine-dark.ag-empty {
+  height: auto !important;
+}
+
+.ag-theme-alpine.ag-empty .ag-root-wrapper,
+.ag-theme-alpine-dark.ag-empty .ag-root-wrapper {
+  height: auto !important;
+}
+
+.ag-theme-alpine.ag-empty .ag-root-wrapper-body,
+.ag-theme-alpine-dark.ag-empty .ag-root-wrapper-body {
+  height: auto !important;
+}
+
+.ag-theme-alpine.ag-empty .ag-root,
+.ag-theme-alpine-dark.ag-empty .ag-root {
+  height: auto !important;
+}
+
+.ag-theme-alpine.ag-empty .ag-body-viewport,
+.ag-theme-alpine-dark.ag-empty .ag-body-viewport {
+  min-height: auto !important;
+  height: auto !important;
+}
+
+/* Limit column drag ghost to header height only */
+/* Target all possible ag-Grid drag ghost classes */
+.ag-dnd-ghost,
+.ag-theme-alpine .ag-dnd-ghost,
+.ag-theme-alpine-dark .ag-dnd-ghost,
+.ag-theme-alpine .ag-drag-ghost,
+.ag-theme-alpine-dark .ag-drag-ghost,
+.ag-theme-alpine .ag-header-cell-drag,
+.ag-theme-alpine-dark .ag-header-cell-drag {
+  height: 48px !important;
+  max-height: 48px !important;
+  min-height: 48px !important;
+  overflow: hidden !important;
+  line-height: 48px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* Ensure all child elements respect the header height */
+.ag-dnd-ghost *,
+.ag-theme-alpine .ag-dnd-ghost *,
+.ag-theme-alpine-dark .ag-dnd-ghost *,
+.ag-theme-alpine .ag-drag-ghost *,
+.ag-theme-alpine-dark .ag-drag-ghost *,
+.ag-theme-alpine .ag-header-cell-drag *,
+.ag-theme-alpine-dark .ag-header-cell-drag * {
+  max-height: 48px !important;
+  overflow: hidden !important;
+}
+
+.ag-dnd-ghost .ag-header-cell,
+.ag-theme-alpine .ag-dnd-ghost .ag-header-cell,
+.ag-theme-alpine-dark .ag-dnd-ghost .ag-header-cell,
+.ag-theme-alpine .ag-drag-ghost .ag-header-cell,
+.ag-theme-alpine-dark .ag-drag-ghost .ag-header-cell,
+.ag-theme-alpine .ag-header-cell-drag .ag-header-cell,
+.ag-theme-alpine-dark .ag-header-cell-drag .ag-header-cell {
+  height: 48px !important;
+  max-height: 48px !important;
+  min-height: 48px !important;
+}
+
+.ag-dnd-ghost .ag-header-cell-label,
+.ag-theme-alpine .ag-dnd-ghost .ag-header-cell-label,
+.ag-theme-alpine-dark .ag-dnd-ghost .ag-header-cell-label,
+.ag-theme-alpine .ag-drag-ghost .ag-header-cell-label,
+.ag-theme-alpine-dark .ag-drag-ghost .ag-header-cell-label,
+.ag-theme-alpine .ag-header-cell-drag .ag-header-cell-label,
+.ag-theme-alpine-dark .ag-header-cell-drag .ag-header-cell-label {
+  height: 48px !important;
+  max-height: 48px !important;
+  display: flex !important;
+  align-items: center !important;
+  overflow: hidden !important;
+}
+
+/* Prevent drag ghost from expanding to full container height - hide body elements */
+.ag-dnd-ghost .ag-body-viewport,
+.ag-theme-alpine .ag-dnd-ghost .ag-body-viewport,
+.ag-theme-alpine-dark .ag-dnd-ghost .ag-body-viewport,
+.ag-theme-alpine .ag-drag-ghost .ag-body-viewport,
+.ag-theme-alpine-dark .ag-drag-ghost .ag-body-viewport,
+.ag-theme-alpine .ag-header-cell-drag .ag-body-viewport,
+.ag-theme-alpine-dark .ag-header-cell-drag .ag-body-viewport,
+.ag-dnd-ghost .ag-body,
+.ag-theme-alpine .ag-dnd-ghost .ag-body,
+.ag-theme-alpine-dark .ag-dnd-ghost .ag-body,
+.ag-dnd-ghost .ag-center-cols-container,
+.ag-theme-alpine .ag-dnd-ghost .ag-center-cols-container,
+.ag-theme-alpine-dark .ag-dnd-ghost .ag-center-cols-container {
+  display: none !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Ensure loading overlay doesn't expand container unnecessarily */
+.ag-theme-alpine .ag-overlay-loading-wrapper,
+.ag-theme-alpine-dark .ag-overlay-loading-wrapper {
+  height: auto !important;
+  min-height: 200px !important;
+  max-height: 400px !important;
+}
+
+.ag-theme-alpine .ag-overlay-no-rows-wrapper,
+.ag-theme-alpine-dark .ag-overlay-no-rows-wrapper {
+  height: auto !important;
+  min-height: 200px !important;
+  max-height: 400px !important;
+}
+
+/* Fix empty state - ensure body viewport doesn't expand unnecessarily */
+.ag-theme-alpine.ag-empty .ag-body-viewport,
+.ag-theme-alpine-dark.ag-empty .ag-body-viewport {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 70vh !important;
+  max-height: 400px !important;
+  height: auto !important;
+}
+
+/* Light theme */
+.ag-theme-alpine {
+  --ag-header-height: 48px;
+  --ag-alpine-active-color: #e97124;
+  --ag-selected-row-background-color: rgba(233, 113, 36, 0.15);
+  --ag-row-hover-color: rgba(233, 113, 36, 0.08);
+  --ag-column-hover-color: rgba(233, 113, 36, 0.08);
+  --ag-input-focus-border-color: rgba(233, 113, 36, 0.5);
+  --ag-range-selection-background-color: rgba(233, 113, 36, 0.12);
+  --ag-background-color: #ffffff;
+  --ag-foreground-color: #171717;
+  --ag-border-color: rgba(0, 0, 0, 0.12);
+  --ag-secondary-border-color: rgba(0, 0, 0, 0.08);
+  --ag-header-background-color: #f8fafc;
+  --ag-odd-row-background-color: #ffffff;
+  --ag-checkbox-checked-color: #e97124;
+  --ag-range-selection-border-color: #e97124;
+  font-family: var(--font-geist-sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif);
+}
+
+.ag-theme-alpine .ag-header-cell,
+.ag-theme-alpine .ag-header-group-cell,
+.ag-theme-alpine .ag-cell,
+.ag-theme-alpine .ag-pagination-wrapper {
+  font-family: var(--font-geist-sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif);
+  font-feature-settings: "rlig" 1, "calt" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Vertical center: headers + cells (matches Alpine flex behavior; offsets custom cellStyle). */
+.ag-theme-alpine .ag-header-cell-label,
+.ag-theme-alpine .ag-header-group-cell-label {
+  align-items: center;
+}
+
+.ag-theme-alpine .ag-cell-wrapper {
+  min-height: 100%;
+  width: 100%;
+  align-items: center;
+}
+
+/* Dark theme */
+.ag-theme-alpine-dark {
+  --ag-header-height: 48px;
+  --ag-alpine-active-color: #f97316;
+  --ag-selected-row-background-color: rgba(249, 115, 22, 0.2);
+  --ag-row-hover-color: rgba(249, 115, 22, 0.1);
+  --ag-column-hover-color: rgba(249, 115, 22, 0.1);
+  --ag-input-focus-border-color: rgba(249, 115, 22, 0.5);
+  --ag-range-selection-background-color: rgba(249, 115, 22, 0.15);
+  --ag-background-color: #1c1c1e;
+  --ag-foreground-color: #fafafa;
+  --ag-border-color: rgba(255, 255, 255, 0.12);
+  --ag-secondary-border-color: rgba(255, 255, 255, 0.08);
+  --ag-header-background-color: #26262a;
+  --ag-odd-row-background-color: #1c1c1e;
+  --ag-checkbox-checked-color: #f97316;
+  --ag-range-selection-border-color: #f97316;
+  font-family: var(--font-geist-sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif);
+}
+
+.ag-theme-alpine-dark .ag-header-cell,
+.ag-theme-alpine-dark .ag-header-group-cell,
+.ag-theme-alpine-dark .ag-cell,
+.ag-theme-alpine-dark .ag-pagination-wrapper {
+  font-family: var(--font-geist-sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif);
+  font-feature-settings: "rlig" 1, "calt" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ag-theme-alpine-dark .ag-header-cell-label,
+.ag-theme-alpine-dark .ag-header-group-cell-label {
+  align-items: center;
+}
+
+.ag-theme-alpine-dark .ag-cell-wrapper {
+  min-height: 100%;
+  width: 100%;
+  align-items: center;
+}
+
+.ag-theme-alpine .ag-row-hover .project-name-cell .project-name-link,
+.ag-theme-alpine-dark .ag-row-hover .project-name-cell .project-name-link {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ag-theme-alpine .project-name-cell .project-name-link:hover,
+.ag-theme-alpine-dark .project-name-cell .project-name-link:hover {
+  cursor: pointer;
+}
+
+.ag-theme-alpine .project-name-cell .project-name-link:hover {
+  color: #e97124;
+}
+
+.ag-theme-alpine-dark .project-name-cell .project-name-link:hover {
+  color: #f97316;
+}
+
+/* ========== Pagination: our theme (glass + primary) ========== */
+.ag-pagination-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .ag-pagination-wrapper {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.ag-pagination-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+}
+
+@media (min-width: 640px) {
+  .ag-pagination-info {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+  }
+}
+
+.ag-pagination-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+@media (min-width: 640px) {
+  .ag-pagination-controls {
+    flex-direction: row;
+    gap: 1rem;
+  }
+}
+
+.ag-pagination-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ag-pagination-button {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.2);
+  color: #171717;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 0.5rem;
+  transition: all 0.2s;
+  cursor: pointer;
+  font-family: var(--font-geist-sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif);
+  font-feature-settings: "rlig" 1, "calt" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ag-pagination-button:hover:not(:disabled) {
+  background: rgba(233, 113, 36, 0.15);
+  border-color: rgba(233, 113, 36, 0.4);
+  color: #c2410c;
+  transform: translateY(-1px);
+}
+
+.ag-pagination-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.ag-pagination-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dark .ag-pagination-button {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fafafa;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.dark .ag-pagination-button:hover:not(:disabled) {
+  background: rgba(249, 115, 22, 0.2);
+  border-color: rgba(249, 115, 22, 0.4);
+  color: #fdba74;
+}
+
+.ag-pagination-select {
+  padding: 0.375rem 0.5rem;
+  font-size: 0.875rem;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 0.5rem;
+  font-family: var(--font-geist-sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif);
+  font-feature-settings: "rlig" 1, "calt" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #171717;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.ag-pagination-select:hover {
+  border-color: rgba(233, 113, 36, 0.4);
+}
+
+.ag-pagination-select:focus {
+  outline: none;
+  border-color: rgba(233, 113, 36, 0.6);
+  box-shadow: 0 0 0 3px rgba(233, 113, 36, 0.15);
+}
+
+.dark .ag-pagination-select {
+  background: rgba(39, 39, 42, 0.95);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #fafafa;
+}
+
+.dark .ag-pagination-select:hover {
+  background: rgba(39, 39, 42, 1);
+  border-color: rgba(249, 115, 22, 0.4);
+}
+
+.dark .ag-pagination-select:focus {
+  background: rgba(39, 39, 42, 1);
+  border-color: rgba(249, 115, 22, 0.6);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2);
+}
+
+.dark .ag-pagination-select option {
+  background: rgba(39, 39, 42, 1);
+  color: #fafafa;
+  padding: 0.5rem;
+}
+
+.dark .ag-pagination-select option:hover,
+.dark .ag-pagination-select option:checked {
+  background: rgba(249, 115, 22, 0.2);
+  color: #fdba74;
+}
+
+.ag-pagination-text {
+  font-size: 0.875rem;
+  color: #525252;
+  font-family: var(--font-geist-sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif);
+  font-feature-settings: "rlig" 1, "calt" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.dark .ag-pagination-text {
+  color: #a3a3a3;
+}
+
+/* Active page button styling (matches brand-600) */
+.ag-pagination-button.bg-brand-600,
+.ag-pagination-button.bg-brand-600:hover {
+  background: rgba(233, 113, 36, 1) !important;
+  color: #ffffff !important;
+  border-color: rgba(233, 113, 36, 1) !important;
+}
+
+.dark .ag-pagination-button.bg-brand-600,
+.dark .ag-pagination-button.bg-brand-600:hover {
+  background: rgba(249, 115, 22, 1) !important;
+  color: #ffffff !important;
+  border-color: rgba(249, 115, 22, 1) !important;
+}
+
+/* Page jump input styling */
+.ag-pagination-wrapper input[type="number"] {
+  padding: 0.375rem 0.5rem;
+  font-size: 0.875rem;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 0.5rem;
+  font-family: var(--font-geist-sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif);
+  font-feature-settings: "rlig" 1, "calt" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #171717;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.ag-pagination-wrapper input[type="number"]:focus {
+  outline: none;
+  border-color: rgba(233, 113, 36, 0.6);
+  box-shadow: 0 0 0 3px rgba(233, 113, 36, 0.15);
+}
+
+.dark .ag-pagination-wrapper input[type="number"] {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #fafafa;
+}
+
+.dark .ag-pagination-wrapper input[type="number"]:focus {
+  border-color: rgba(249, 115, 22, 0.6);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2);
+}
+
+/* Hide number input arrows */
+.ag-pagination-wrapper input[type="number"]::-webkit-outer-spin-button,
+.ag-pagination-wrapper input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.ag-pagination-wrapper input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Column Drag Fix */
+ 
+.ag-theme-alpine,
+.ag-theme-alpine-dark {
+  --ag-dnd-ghost-height: var(--ag-header-height);
+}
+ 
+.ag-dnd-ghost {
+  height: var(--ag-dnd-ghost-height);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+ 
+  padding-inline: 12px;
+  border-radius: 6px;
+  box-sizing: border-box;
+ 
+  pointer-events: none;
+}
+ 
+/* Remove column background while dragging */
+.ag-header-cell-moving {
+  background-color: transparent;
+}
+ 
+ 

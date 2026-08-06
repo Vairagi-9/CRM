@@ -1,0 +1,60 @@
+import { Router } from 'express';
+import taskRoutes from './task.routes';
+import ticketRoutes from './ticket.routes';
+import projectRoutes from './project.routes';
+import invoiceRoutes from './invoice.routes';
+import stageRoutes from './stage.routes';
+import authRoutes from './auth.routes';
+import userRoutes from './user.routes';
+import contactRoutes from './contact.routes';
+import documentRoutes from './document.routes';
+import activityRoutes from './activity.routes';
+import orderRoutes from './order.routes';
+import inventoryRoutes from './inventory.routes';
+import companyRoutes from './company.route';
+import commentRoutes from './comment.routes';
+import expenseRoutes from './expense.routes';
+import dashboardRoutes from './dashboard.route';
+import notificationRoutes from './notification.route';
+import reportRoutes from './report.routes';
+import announcementRoutes from './announcement.routes';
+import permissionRoutes from './permission.routes';
+import followUpRoutes from './followUp.routes';
+import certificateRoutes from './certificate.routes';
+import importFileRoutes from './importFile.routes';
+import analyticsRoutes from './analytics.routes';
+import leadRoutes from './lead.routes';
+import testingDeviceRoutes from './testingDevice.routes';
+
+
+const router = Router();
+
+router.use('/stages', stageRoutes);
+router.use('/auth', authRoutes);
+router.use('/users', userRoutes);
+router.use('/contacts', contactRoutes);
+router.use('/projects', projectRoutes);
+router.use('/invoices', invoiceRoutes);
+router.use('/tasks', taskRoutes);
+router.use('/orders', orderRoutes);
+router.use('/', expenseRoutes);
+router.use('/', ticketRoutes);
+router.use('/documents', documentRoutes);
+router.use('/inventory', inventoryRoutes);
+router.use('/', activityRoutes);
+router.use('/companies', companyRoutes);
+router.use('/dashboard', dashboardRoutes);
+router.use('/', commentRoutes);
+router.use('/notifications', notificationRoutes);
+router.use('/reports', reportRoutes);
+router.use('/', announcementRoutes);
+router.use('/', permissionRoutes);
+router.use('/', followUpRoutes);
+router.use('/certificates', certificateRoutes);
+router.use('/import-files', importFileRoutes);
+router.use('/analytics', analyticsRoutes);
+router.use('/leads', leadRoutes);
+router.use('/testing-devices', testingDeviceRoutes);
+
+
+export default router;

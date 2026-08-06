@@ -1,0 +1,47 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+node_modules/
+**/node_modules/
+/.pnp
+.pnp.js
+
+results/
+
+**/processed
+**/db-failed-records
+
+# testing
+/coverage
+
+# production
+build/
+dist/
+
+# misc
+.DS_Store
+.eslintcache
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+__pycache__
+.idea
+
+emqx_data/
+emqx_log/
+bridge/logs/
+*.pem
+*.key
+*.crt
+
+# logs
+combined.log
+error.log
+.codex
+
+
+# restart
+#  pm2 restart ecosystem.config.cjs --update-env
+
+sudo cp /home/intellisolar/Desktop/intellisolar-crm/infra/nginx/crm.intellisolar.in.conf /etc/nginx/sites-available/crm
+sudo nginx -t && sudo systemctl reload nginx

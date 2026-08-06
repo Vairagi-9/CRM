@@ -1,0 +1,26 @@
+import { ExpressValidatorWrapper } from "../validator/express-validator-wrapper";
+import createOrderEntityFactory from "./createOrder.entity";
+import updateOrderEntityFactory from "./updateOrder.entity";
+import orderIdEntityFactory from "./orderId.entity";
+import orderItemIdEntityFactory from "./orderItemId.entity";
+import orderFiltersEntityFactory from "./orderFilters.entity";
+import addOrderItemsEntityFactory from "./addOrderItems.entity";
+import updateOrderItemEntityFactory from "./updateOrderItem.entity";
+import bulkDeleteOrderEntityFactory from "./bulkDeleteOrder.entity";
+import projectOrderContextEntityFactory from "./projectOrderContext.entity";
+import inventoryTypeFiltersEntityFactory from "./inventoryTypeFilters.entity";
+import orderSerialFiltersEntityFactory from "./orderSerialFilters.entity";
+import orderSerialNumberEntityFactory from "./serialNumber.entity";
+
+export const createOrderEntity = createOrderEntityFactory(ExpressValidatorWrapper);
+export const updateOrderEntity = updateOrderEntityFactory(ExpressValidatorWrapper);
+export const orderIdEntity = orderIdEntityFactory(ExpressValidatorWrapper);
+export const orderItemIdEntity = orderItemIdEntityFactory(ExpressValidatorWrapper);
+export const orderFiltersEntity = orderFiltersEntityFactory(ExpressValidatorWrapper);
+export const addOrderItemsEntity = addOrderItemsEntityFactory(ExpressValidatorWrapper);
+export const updateOrderItemEntity = updateOrderItemEntityFactory(ExpressValidatorWrapper);
+export const bulkDeleteOrderEntity = bulkDeleteOrderEntityFactory(ExpressValidatorWrapper);
+export const projectOrderContextEntity = projectOrderContextEntityFactory(ExpressValidatorWrapper);
+export const inventoryTypeFiltersEntity = inventoryTypeFiltersEntityFactory(ExpressValidatorWrapper);
+export const orderSerialFiltersEntity = orderSerialFiltersEntityFactory(ExpressValidatorWrapper);
+export const orderSerialNumberEntity = orderSerialNumberEntityFactory(ExpressValidatorWrapper);

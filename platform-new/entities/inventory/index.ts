@@ -1,0 +1,36 @@
+import { ExpressValidatorWrapper } from '../validator/express-validator-wrapper';
+import createInventoryEntityFactory from './createInventory.entity';
+import updateInventoryEntityFactory from './updateInventory.entity';
+import inventoryIdEntityFactory from './inventoryId.entity';
+import inventoryProjectIdEntityFactory from './projectId.entity';
+import inventoryProjectFiltersEntityFactory from './inventoryProjectFilters.entity';
+import inventoryHistoryFiltersEntityFactory from './inventoryHistoryFilters.entity';
+import inventoryFiltersEntityFactory from './inventoryFilters.entity';
+import bulkDeleteInventoryEntityFactory from './bulkDeleteInventory.entity';
+import inventoryTypeIdEntityFactory from './inventoryTypeId.entity';
+import createInventoryTypeEntityFactory from './createInventoryType.entity';
+import updateInventoryTypeEntityFactory from './updateInventoryType.entity';
+import inventoryTypeFiltersEntityFactory from './inventoryTypeFilters.entity';
+import inventoryMovementIdEntityFactory from './inventoryMovementId.entity';
+import createInventoryMovementEntityFactory from './createInventoryMovement.entity';
+import inventoryMovementFiltersEntityFactory from './inventoryMovementFilters.entity';
+import inventorySerialNumberEntityFactory from './inventorySerialNumber.entity';
+
+const ExpressValidator = ExpressValidatorWrapper;
+
+export const createInventoryEntity = createInventoryEntityFactory(ExpressValidator);
+export const updateInventoryEntity = updateInventoryEntityFactory(ExpressValidator);
+export const inventoryIdEntity = inventoryIdEntityFactory(ExpressValidator);
+export const inventoryProjectIdEntity = inventoryProjectIdEntityFactory(ExpressValidator);
+export const inventoryProjectFiltersEntity = inventoryProjectFiltersEntityFactory(ExpressValidator);
+export const inventoryHistoryFiltersEntity = inventoryHistoryFiltersEntityFactory(ExpressValidator);
+export const inventoryFiltersEntity = inventoryFiltersEntityFactory(ExpressValidator);
+export const bulkDeleteInventoryEntity = bulkDeleteInventoryEntityFactory(ExpressValidator);
+export const inventoryTypeIdEntity = inventoryTypeIdEntityFactory(ExpressValidator);
+export const createInventoryTypeEntity = createInventoryTypeEntityFactory(ExpressValidator);
+export const updateInventoryTypeEntity = updateInventoryTypeEntityFactory(ExpressValidator);
+export const inventoryTypeFiltersEntity = inventoryTypeFiltersEntityFactory(ExpressValidator);
+export const inventoryMovementIdEntity = inventoryMovementIdEntityFactory(ExpressValidator);
+export const createInventoryMovementEntity = createInventoryMovementEntityFactory(ExpressValidator);
+export const inventoryMovementFiltersEntity = inventoryMovementFiltersEntityFactory(ExpressValidator);
+export const inventorySerialNumberEntity = inventorySerialNumberEntityFactory(ExpressValidator);

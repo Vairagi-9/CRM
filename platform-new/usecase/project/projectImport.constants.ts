@@ -1,0 +1,31 @@
+export const PROJECT_IMPORT_HEADERS = [
+  "project_name",
+  "company_name",
+  "stage_name",
+  "contact_name",
+  "contact_email",
+  "contact_phone",
+  "company_email",
+  "project_type",
+  "project_subtype",
+  "project_description",
+  "state",
+  "city",
+  "ac_capacity",
+  "dc_capacity",
+  "epc",
+  "commissioning_date",
+  "assigned_to_emails",
+];
+
+export const PROJECT_REQUIRED_HEADERS = [
+  "project_name",
+  "company_name",
+  "stage_name",
+  "contact_name",
+  "contact_email",
+  "contact_phone",
+  "company_email",
+  "project_type",
+  "project_subtype",
+];

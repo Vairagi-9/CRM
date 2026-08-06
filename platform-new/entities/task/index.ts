@@ -1,0 +1,20 @@
+import { ExpressValidatorWrapper } from '../validator/express-validator-wrapper';
+import createTaskEntityFactory from './createTask.entity';
+import updateTaskEntityFactory from './updateTask.entity';
+import taskIdEntityFactory from './taskId.entity';
+import taskFiltersEntityFactory from './taskFilters.entity';
+import timeTrackingEntityFactory from './timeTracking.entity';
+import bulkOperationEntityFactory from './bulkOperation.entity';
+import assignTaskEntityFactory from './assignTask.entity';
+import updateTaskStatusEntityFactory from './updateTaskStatus.entity';
+import bulkDeleteTaskEntityFactory from './bulkDeleteTask.entity';
+
+export const createTaskEntity = createTaskEntityFactory(ExpressValidatorWrapper);
+export const updateTaskEntity = updateTaskEntityFactory(ExpressValidatorWrapper);
+export const taskIdEntity = taskIdEntityFactory(ExpressValidatorWrapper);
+export const taskFiltersEntity = taskFiltersEntityFactory(ExpressValidatorWrapper);
+export const timeTrackingEntity = timeTrackingEntityFactory(ExpressValidatorWrapper);
+export const bulkOperationEntity = bulkOperationEntityFactory(ExpressValidatorWrapper);
+export const assignTaskEntity = assignTaskEntityFactory(ExpressValidatorWrapper);
+export const updateTaskStatusEntity = updateTaskStatusEntityFactory(ExpressValidatorWrapper);
+export const bulkDeleteTaskEntity = bulkDeleteTaskEntityFactory(ExpressValidatorWrapper);
